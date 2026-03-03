@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Jenny ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+            background: linear-gradient(-45deg, #ffafbd, #ffc3a0, #ffccf9, #ffddcc);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Botón de Inicio Personalizado */
+        #boton-inicio {
+            padding: 25px 45px;
+            font-size: 1.6em;
+            font-family: 'Dancing Script', cursive;
+            background: linear-gradient(45deg, #ff4d6d, #d81b60);
+            color: white;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(216, 27, 96, 0.4);
+            z-index: 200;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        #boton-inicio:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 15px 40px rgba(216, 27, 96, 0.6);
+        }
+
+        /* Contenedor de la carta */
+        #carta-container {
+            display: none; 
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 30px;
+            border-radius: 40px;
+            text-align: center;
+            width: 85%;
+            max-width: 400px;
+            z-index: 100;
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 25px 60px rgba(216, 27, 96, 0.25);
+            animation: aparecer 1.2s ease-out;
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: scale(0.9) translateY(30px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #d81b60;
+            font-size: 2.6em;
+            margin: 0 0 15px 0;
+            line-height: 1.2;
+        }
+
+        .img-wrapper {
+            border-radius: 25px;
+            overflow: hidden;
+            border: 6px solid white;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+            margin-bottom: 10px;
+        }
+
+        img {
+            width: 100%;
+            display: block;
+            cursor: pointer;
+            transition: transform 0.5s ease;
+        }
+
+        #texto-historia {
+            font-size: 1.4em;
+            margin-top: 15px;
+            color: #4a4a4a;
+            font-weight: 600;
+            min-height: 2.5em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-style: italic;
+        }
+
+        .magia {
+            position: fixed;
+            top: -50px;
+            pointer-events: none;
+            z-index: 999;
+            animation: caer linear forwards;
+        }
+
+        @keyframes caer {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <button id="boton-inicio" onclick="comenzarExperiencia()">
+        ¿Quieres ver una sorpresa para ti ? 
+    </button>
+
+    <audio id="musicaFondo" loop>
+        <source src="música.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="carta-container">
+        <h1>Para ti amiga Jenny</h1>
+        <div class="img-wrapper">
+            <img id="foto" src="image_0.png" onclick="siguienteEscena()">
+        </div>
+        <p id="texto-historia">Oye tu 🥺</p>
+        <p style="color: #ff4d6d; font-size: 0.85em; font-weight: bold; letter-spacing: 1px;">
+            ✨ TOCA LA IMAGEN ✨
+        </p>
+    </div>
+
+    <script>
+        const audio = document.getElementById('musicaFondo');
+        const carta = document.getElementById('carta-container');
+        const boton = document.getElementById('boton-inicio');
+        const imgEl = document.getElementById('foto');
+        const txtEl = document.getElementById('texto-historia');
+
+        // Escenas con tus imágenes y textos
+        const historias = [
+            { src: 'image_0.png', text: 'Oye tu 🥺' },
+            { src: 'image_1.png', text: 'Si tu 🤭' },
+            { src: 'image_2.png', text: 'Espera 🥺' },
+            { src: 'image_3.png', text: 'Tengo algo para ti.. ❤️✨' },
+            { src: 'image_4.png', text: 'Toma una florcita, para que no digas que no te quiero 🫶🏻 ❤️❤️✨✨' }
+        ];
+
+        let indice = 0;
+
+        function comenzarExperiencia() {
+            boton.style.display = 'none';
+            carta.style.display = 'block';
+            audio.play().catch(e => console.log("Error al reproducir audio:", e));
+            
+            // Lluvia constante de fondo
+            setInterval(crearParticula, 700);
+        }
+
+        function siguienteEscena() {
+            indice++;
+            if (indice >= historias.length) indice = 0;
+
+            imgEl.src = historias[indice].src;
+            txtEl.textContent = historias[indice].text;
+
+            // Explosión de magia al interactuar
+            for(let i=0; i<15; i++) {
+                setTimeout(crearParticula, i * 80);
+            }
+        }
+
+        function crearParticula() {
+            const emojis = ['❤️', '✨', '🌸', '👑', '💖', '🌹', '💗'];
+            const p = document.createElement('div');
+            p.className = 'magia';
+            p.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.fontSize = (Math.random() * 25 + 15) + 'px';
+            p.style.animationDuration = (Math.random() * 3 + 2.5) + 's';
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 5500);
+        }
+    </script>
+</body>
+</html>
